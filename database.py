@@ -2,13 +2,25 @@ import mysql.connector
 
 def create_database():
     db = mysql.connector.connect(
-        host="HOST",
-        user="USER",
-        passwd="PASSWORD"
+        host="dbserver-1.mysql.database.azure.com",
+        user="ceryl",
+        passwd="Test1234"
     )
 
     cursor = db.cursor()
     cursor.execute("CREATE DATABASE sample_db")
+
+    db.close()
+
+def create_table():
+    db = mysql.connector.connect(
+        host="dbserver-1.mysql.database.azure.com",
+        user="ceryl",
+        passwd="Test1234",
+        database="sample_db"
+    )
+
+    cursor = db.cursor()
 
     cursor.execute("""
     CREATE TABLE employees (
@@ -23,10 +35,10 @@ def create_database():
 
 def insert_data():
     db = mysql.connector.connect(
-        host="HOST",
-        user="USER",
-        passwd="PASSWORD",
-        database="DATABASE"
+        host="dbserver-1.mysql.database.azure.com",
+        user="ceryl",
+        passwd="Test1234",
+        database="sample_db"
     )
 
     cursor = db.cursor()
@@ -39,10 +51,10 @@ def insert_data():
 
 def get_data():
     db = mysql.connector.connect(
-        host="HOST",
-        user="USER",
-        passwd="PASSWORD",
-        database="DATABASE"
+        host="dbserver-1.mysql.database.azure.com",
+        user="ceryl",
+        passwd="Test1234",
+        database="sample_db"
     )
 
     cursor = db.cursor()
@@ -54,5 +66,6 @@ def get_data():
 
 
 create_database()
+create_table()
 insert_data()
 get_data()
